@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MM Pop-up Messenger</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="authModal" class="modal">
+        <div class="modal-content">
+            <h2>MM Messenger</h2>
+            <input type="text" id="authUsername" placeholder="Введіть @username (напр: kk)">
+            <input type="password" id="authPassword" placeholder="Введіть пароль">
+            <div class="auth-buttons">
+                <button onclick="handleAuth('login')">Увійти</button>
+                <button onclick="handleAuth('register')" class="btn-reg">Реєстрація</button>
+            </div>
+            <p id="authError" class="error-msg"></p>
+        </div>
+    </div>
+
+    <div id="mainDashboard" class="dashboard hidden">
+        <div class="dash-header">
+            <span id="myUsernameDisplay">@loading</span>
+        </div>
+        <div class="search-area">
+            <input type="text" id="userSearchInput" placeholder="Шукати друга...">
+            <button onclick="checkAndOpenChat()">➕</button>
+        </div>
+        <p id="searchStatus" class="status-msg"></p>
+    </div>
+
+    <div id="chatWindowsContainer"></div>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+    
+    <script src="script.js"></script>
+</body>
+</html>
